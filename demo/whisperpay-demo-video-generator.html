@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhisperPay — 90s Studio Demo Video Generator (AnomaPay Track)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.22), transparent 42%),
+        radial-gradient(circle at 86% 24%, rgba(16, 185, 129, 0.18), transparent 45%),
+        linear-gradient(155deg, #090c13 0%, #101524 55%, #0b101b 100%);
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    }
+    .shell {
+      width: 100%;
+      max-width: 1320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .header { text-align: center; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      font-weight: 600;
+      color: #c7d2fe;
+      margin-bottom: 8px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 25px;
+      letter-spacing: -0.02em;
+      background: linear-gradient(95deg, #eef2ff 0%, #a5b4fc 45%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header p { margin: 0; color: #94a3b8; font-size: 13.5px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(18, 23, 38, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease, filter 0.14s ease, opacity 0.14s ease;
+    }
+    #startBtn {
+      background: linear-gradient(135deg, #6366f1 0%, #10b981 100%);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(99, 102, 241, 0.32);
+    }
+    #previewBtn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #eef2ff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    button:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    label.toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #cbd5e1;
+      padding: 7px 11px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+    }
+    #status {
+      min-width: 180px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #a5b4fc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .canvas-frame {
+      padding: 9px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.32), rgba(16, 185, 129, 0.24));
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      max-width: 100%;
+    }
+    canvas {
+      display: block;
+      border-radius: 13px;
+      max-width: 100%;
+      height: auto;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+    }
+    .pill.active, .pill:hover {
+      background: linear-gradient(135deg, #6366f1, #10b981);
+      color: #fff;
+      border-color: transparent;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="header">
+      <div class="eyebrow"><span class="dot"></span> BNB Privacy Hackathon · AnomaPay Track ($10,000)</div>
+      <h1>WhisperPay — 90s Pitch Video Studio</h1>
+      <p>1280×720 HD WebM · Real @anomaorg/anoma-app-sdk@2.0.1 Walkthrough · Burned-in Subtitles + Ambient Audio</p>
+    </div>
+
+    <div class="toolbar">
+      <button id="startBtn">● Record &amp; Download (90s .webm)</button>
+      <button id="previewBtn">▶ Preview</button>
+      <label class="toggle"><input type="checkbox" id="audioToggle" checked /> Ambient Audio</label>
+      <label class="toggle"><input type="checkbox" id="subToggle" checked /> Subtitles</label>
+      <span id="status">Ready — 00:00 / 01:30</span>
+    </div>
+
+    <div class="canvas-frame">
+      <canvas id="stage" width="1280" height="720"></canvas>
+    </div>
+
+    <div class="pills" id="pills"></div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('stage');
+    const ctx = canvas.getContext('2d');
+    const W = 1280, H = 720;
+    const DURATION = 90.0;
+
+    const SCENES = [
+      { id: 0, start: 0, end: 14, label: '1. Hook & Problem' },
+      { id: 1, start: 14, end: 30, label: '2. 4-Key Identity & WASM' },
+      { id: 2, start: 30, end: 48, label: '3. Zero-DB #pay= Link' },
+      { id: 3, start: 48, end: 62, label: '4. Pay Address X-Ray' },
+      { id: 4, start: 62, end: 76, label: "5. What's Hidden?" },
+      { id: 5, start: 76, end: 90, label: '6. Batch Payout & Live CTA' },
+    ];
+
+    const SUBS = [
+      [0.3, 6.8, 'Most Web3 privacy tools fail because users cannot see what leaks before they pay.'],
+      [7.0, 13.8, 'Meet WhisperPay: zero-DB shielded payment links built on @anomaorg/anoma-app-sdk.'],
+      [14.3, 21.8, 'First, WhisperPay initializes real AnomaPay Rust-to-WASM bindings right inside the browser.'],
+      [22.0, 29.8, 'One click derives a 4-key keyring and encodes a verified 135-byte AnomaPay PayAddress.'],
+      [30.3, 38.8, 'Next, invoice details are encrypted client-side with AES-GCM via the AnomaPay SDK.'],
+      [39.0, 47.8, 'The key lives only in the URL #pay= fragment—so servers see zero bytes and open a local checkout.'],
+      [48.3, 55.0, 'Pay Address X-Ray decodes any 135-byte PayAddress into its 4 cryptographic public keys.'],
+      [55.2, 61.8, 'Authority, Nullifier CNK, Discovery, and Encryption—each explained in plain English.'],
+      [62.3, 69.0, 'What is Hidden? compares standard public ERC-20 transfers against AnomaPay shielded flows.'],
+      [69.2, 75.8, 'Even timing-correlation risks are surfaced clearly before a user sends funds.'],
+      [76.3, 83.2, 'Finally, Batch Payout Composer validates CSV lists and exports unsigned multi-receiver JSON.'],
+      [83.4, 89.6, 'Try WhisperPay live at whisperpay-anoma.vercel.app — open source on GitHub.'],
+    ];
+
+    const pillsEl = document.getElementById('pills');
+    SCENES.forEach((s) => {
+      const b = document.createElement('button');
+      b.className = 'pill';
+      b.textContent = s.label;
+      b.onclick = () => {
+        if (isRecording) return;
+        currentTime = s.start + 0.4;
+        render(currentTime);
+        updateUI(currentTime);
+      };
+      pillsEl.appendChild(b);
+    });
+
+    function rr(x, y, w, h, r, fill, stroke, lw = 1) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+    }
+
+    function drawBg(t) {
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#090d16');
+      bg.addColorStop(0.55, '#0f1629');
+      bg.addColorStop(1, '#09111c');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Soft ambient orbs
+      const ox1 = 220 + Math.sin(t * 0.35) * 60;
+      const oy1 = 160 + Math.cos(t * 0.28) * 35;
+      const g1 = ctx.createRadialGradient(ox1, oy1, 10, ox1, oy1, 340);
+      g1.addColorStop(0, 'rgba(99,102,241,0.22)');
+      g1.addColorStop(1, 'rgba(99,102,241,0)');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, H);
+
+      const ox2 = 1040 + Math.cos(t * 0.3) * 50;
+      const oy2 = 520 + Math.sin(t * 0.32) * 40;
+      const g2 = ctx.createRadialGradient(ox2, oy2, 10, ox2, oy2, 360);
+      g2.addColorStop(0, 'rgba(16,185,129,0.18)');
+      g2.addColorStop(1, 'rgba(16,185,129,0)');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle grid
+      ctx.strokeStyle = 'rgba(148,163,184,0.045)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 64) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let y = 0; y < H; y += 64) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+    }
+
+    function drawTopChrome(sceneLabel) {
+      rr(52, 28, 36, 36, 10, '#6366f1', null);
+      ctx.fillStyle = '#fff';
+      ctx.font = '700 20px Inter, Segoe UI, sans-serif';
+      ctx.fillText('W', 60.5, 53);
+
+      ctx.fillStyle = '#eef2ff';
+      ctx.font = '700 18px Inter, Segoe UI, sans-serif';
+      ctx.fillText('WhisperPay', 100, 48);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 12px ui-monospace, Menlo, monospace';
+      ctx.fillText('BNB Privacy Hackathon · AnomaPay Track', 100, 65);
+
+      // Status pill
+      rr(968, 31, 260, 32, 999, 'rgba(16,185,129,0.13)', 'rgba(16,185,129,0.42)', 1);
+      ctx.beginPath();
+      ctx.arc(988, 47, 5, 0, Math.PI * 2);
+      ctx.fillStyle = '#10b981';
+      ctx.fill();
+      ctx.fillStyle = '#d1fae5';
+      ctx.font = '600 12.5px ui-monospace, Menlo, monospace';
+      ctx.fillText('ARM WASM SDK Ready', 1003, 51);
+
+      // Scene tag
+      rr(52, 82, 250, 26, 999, 'rgba(99,102,241,0.14)', 'rgba(129,140,248,0.3)', 1);
+      ctx.fillStyle = '#c7d2fe';
+      ctx.font = '600 12px Inter, Segoe UI, sans-serif';
+      ctx.fillText(sceneLabel.toUpperCase(), 66, 99);
+    }
+
+    function drawSubtitle(t) {
+      if (!document.getElementById('subToggle').checked) return;
+      const sub = SUBS.find(([a, b]) => t >= a && t <= b);
+      if (!sub) return;
+      ctx.font = '600 22px Inter, Segoe UI, sans-serif';
+      const txt = sub[2];
+      const maxW = 1080;
+      const words = txt.split(' ');
+      const lines = [];
+      let line = '';
+      for (const w of words) {
+        const test = line ? `${line} ${w}` : w;
+        if (ctx.measureText(test).width > maxW) {
+          lines.push(line);
+          line = w;
+        } else line = test;
+      }
+      if (line) lines.push(line);
+
+      const boxH = lines.length * 30 + 20;
+      const boxY = H - boxH - 22;
+      rr(80, boxY, W - 160, boxH, 12, 'rgba(6,9,18,0.82)', 'rgba(148,163,184,0.2)', 1);
+      ctx.fillStyle = '#f8fafc';
+      ctx.textAlign = 'center';
+      lines.forEach((l, i) => ctx.fillText(l, W / 2, boxY + 34 + i * 30));
+      ctx.textAlign = 'left';
+    }
+
+    function drawProgress(t) {
+      const pct = Math.min(1, t / DURATION);
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.fillRect(0, H - 6, W, 6);
+      const grad = ctx.createLinearGradient(0, 0, W, 0);
+      grad.addColorStop(0, '#6366f1');
+      grad.addColorStop(1, '#10b981');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, H - 6, W * pct, 6);
+    }
+
+    function ease(p) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, p)), 3); }
+
+    function sceneHook(lt) {
+      const a = ease(lt / 0.8);
+      ctx.save();
+      ctx.globalAlpha = a;
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '800 54px Inter, Segoe UI, sans-serif';
+      ctx.fillText('Onchain Privacy,', 72, 228);
+      ctx.fillStyle = '#6ee7b7';
+      ctx.fillText('Shared in One Link.', 72, 294);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '400 22px Inter, Segoe UI, sans-serif';
+      ctx.fillText('Zero database. Zero server logs. Real @anomaorg/anoma-app-sdk@2.0.1.', 72, 344);
+
+      const pills = ['135-byte PayAddress', 'Client-side AES-GCM', '4-Key X-Ray', 'Batch Payout Draft'];
+      pills.forEach((p, i) => {
+        const px = 72 + i * 212;
+        rr(px, 386, 198, 42, 10, 'rgba(18,24,40,0.9)', 'rgba(129,140,248,0.35)', 1);
+        ctx.fillStyle = '#e0e7ff';
+        ctx.font = '600 14.5px ui-monospace, Menlo, monospace';
+        ctx.fillText(p, px + 14, 412);
+      });
+
+      // Right mini preview card
+      rr(740, 150, 470, 340, 18, 'rgba(18,23,38,0.92)', 'rgba(16,185,129,0.4)', 1.5);
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = '700 13px ui-monospace, Menlo, monospace';
+      ctx.fillText('LIVE ON VERCEL · HTTP 200', 772, 192);
+      ctx.fillStyle = '#eef2ff';
+      ctx.font = '700 24px Inter, Segoe UI, sans-serif';
+      ctx.fillText('whisperpay-anoma.vercel.app', 772, 232);
+
+      const items = [
+        ['Rust→WASM ARM Bindings', '536 kB bundled'],
+        ['Server Invoice Visibility', '0 bytes stored'],
+        ['Console Errors', '0 errors'],
+      ];
+      items.forEach(([k, v], i) => {
+        const y = 276 + i * 62;
+        rr(770, y, 410, 48, 10, '#0c111d', 'rgba(148,163,184,0.16)', 1);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '500 14px Inter, Segoe UI, sans-serif';
+        ctx.fillText(k, 788, y + 30);
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = '700 14px ui-monospace, Menlo, monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(v, 1162, y + 30);
+        ctx.textAlign = 'left';
+      });
+      ctx.restore();
+    }
+
+    function sceneKeyring(lt) {
+      const p = ease(lt / 0.7);
+      ctx.save(); ctx.globalAlpha = p;
+      ctx.fillStyle = '#eef2ff';
+      ctx.font = '700 34px Inter, Segoe UI, sans-serif';
+      ctx.fillText('1. Generate Real 4-Key AnomaPay Identity', 72, 166);
+
+      rr(72, 196, 1136, 360, 16, 'rgba(16,22,36,0.92)', 'rgba(148,163,184,0.2)', 1);
+
+      rr(102, 224, 1076, 72, 12, '#0a0f1a', 'rgba(16,185,129,0.45)', 1.2);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 12px ui-monospace, Menlo, monospace';
+      ctx.fillText('ENCODED ANOMAPAY PAYADDRESS (135 BYTES · BASE58)', 122, 249);
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = '500 15.5px ui-monospace, Menlo, monospace';
+      ctx.fillText('4h2DH3hNJNmfy9NDFLETtqdprXbKqSxMowU6gANhXkCobemFKUqxPbuapewpfmsi...gG1BnNQkx', 122, 277);
+
+      const keys = [
+        ['AUTHORITY PUBLIC KEY (secp256k1)', '0x02a8f491e0b2…c9d173', 'Authorizes spending without exposing identity'],
+        ['NULLIFIER KEY COMMITMENT (CNK)', '0x94c10be731d4…88a0e2', 'Prevents double-spends with unlinked nullifiers'],
+        ['DISCOVERY PUBLIC KEY', '0x0366dc11b82f…1290ab', 'Detects incoming encrypted notes privately'],
+        ['ENCRYPTION PUBLIC KEY', '0x02f09a43c7e1…55b6d8', 'Encrypts resource notes for the receiver only'],
+      ];
+      keys.forEach(([label, val, desc], i) => {
+        const col = i % 2, row = Math.floor(i / 2);
+        const kx = 102 + col * 548, ky = 318 + row * 108;
+        const show = lt > 0.6 + i * 0.55;
+        rr(kx, ky, 528, 92, 12, '#0c111d', show ? 'rgba(129,140,248,0.45)' : 'rgba(148,163,184,0.14)', 1);
+        ctx.fillStyle = '#a5b4fc';
+        ctx.font = '700 11.5px ui-monospace, Menlo, monospace';
+        ctx.fillText(label, kx + 18, ky + 27);
+        ctx.fillStyle = '#f1f5f9';
+        ctx.font = '600 16px ui-monospace, Menlo, monospace';
+        ctx.fillText(val, kx + 18, ky + 53);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '400 13px Inter, Segoe UI, sans-serif';
+        ctx.fillText(desc, kx + 18, ky + 76);
+      });
+      ctx.restore();
+    }
+
+    function sceneLink(lt) {
+      ctx.fillStyle = '#eef2ff';
+      ctx.font = '700 34px Inter, Segoe UI, sans-serif';
+      ctx.fillText('2. Zero-DB Shielded Payment Link & Local Checkout', 72, 166);
+
+      // Left encrypt card
+      rr(72, 198, 540, 356, 16, 'rgba(16,22,36,0.92)', 'rgba(148,163,184,0.2)', 1);
+      ctx.fillStyle = '#c7d2fe';
+      ctx.font = '700 14px ui-monospace, Menlo, monospace';
+      ctx.fillText('CLIENT-SIDE AES-GCM (aesEncrypt)', 100, 232);
+
+      const fields = [
+        ['Label', 'Freelance Design Milestone'],
+        ['Amount', '150 USDC'],
+        ['Private Memo', 'Invoice #204 — confidential payout'],
+        ['Ciphertext Preview', '0x116fd213aeff8956…9d10688f07a2'],
+      ];
+      fields.forEach(([k, v], i) => {
+        const fy = 252 + i * 68;
+        rr(100, fy, 484, 54, 10, '#0a0f1a', 'rgba(148,163,184,0.16)', 1);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '600 11.5px Inter, Segoe UI, sans-serif';
+        ctx.fillText(k, 116, fy + 20);
+        ctx.fillStyle = i === 3 ? '#6ee7b7' : '#eef2ff';
+        ctx.font = i === 3 ? '600 14px ui-monospace, Menlo, monospace' : '600 15px Inter, Segoe UI, sans-serif';
+        ctx.fillText(v, 116, fy + 42);
+      });
+
+      // Arrow
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = '700 32px Inter, Segoe UI, sans-serif';
+      ctx.fillText('→', 626, 386);
+
+      // Right checkout card
+      const reveal = ease((lt - 1.2) / 0.8);
+      ctx.save(); ctx.globalAlpha = 0.25 + 0.75 * reveal;
+      rr(668, 198, 540, 356, 16, 'rgba(16,22,36,0.95)', 'rgba(16,185,129,0.55)', 1.5);
+      rr(698, 224, 286, 28, 999, 'rgba(16,185,129,0.16)', 'rgba(16,185,129,0.45)', 1);
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = '700 12px Inter, Segoe UI, sans-serif';
+      ctx.fillText('🔒 Verified AnomaPay Shielded Request', 712, 243);
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '800 50px Inter, Segoe UI, sans-serif';
+      ctx.fillText('150 USDC', 698, 314);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '400 15px Inter, Segoe UI, sans-serif';
+      ctx.fillText('Decrypted locally from #pay=... URL fragment.', 698, 344);
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = '600 14px ui-monospace, Menlo, monospace';
+      ctx.fillText('Server sees: 0 bytes of amount, memo, or address', 698, 376);
+
+      rr(698, 408, 480, 62, 10, '#0a0f1a', 'rgba(148,163,184,0.18)', 1);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '600 11px ui-monospace, Menlo, monospace';
+      ctx.fillText('RECIPIENT PAYADDRESS (135 BYTES)', 714, 430);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '500 13px ui-monospace, Menlo, monospace';
+      ctx.fillText('4h2DH3hNJNmfy9NDFLETtqdprXbKqSxMow...gG1BnNQkx', 714, 454);
+
+      rr(698, 486, 220, 42, 10, '#10b981', null);
+      ctx.fillStyle = '#052e16'; ctx.font = '700 14px Inter, Segoe UI, sans-serif';
+      ctx.fillText('Copy PayAddress', 748, 512);
+      ctx.restore();
+    }
+
+    function sceneXray(lt) {
+      ctx.fillStyle = '#eef2ff';
+      ctx.font = '700 34px Inter, Segoe UI, sans-serif';
+      ctx.fillText('3. Pay Address X-Ray — Privacy You Can Inspect', 72, 166);
+
+      rr(72, 198, 1136, 356, 16, 'rgba(16,22,36,0.92)', 'rgba(129,140,248,0.3)', 1);
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = '700 14px ui-monospace, Menlo, monospace';
+      ctx.fillText('✓ isValidPayAddress() === true  ·  decodePayAddress() → 135 bytes unpacked', 102, 238);
+
+      const rows = [
+        ['1', 'Authority PK', 'Spending permission without exposing account identity', '#818cf8'],
+        ['2', 'Nullifier CNK', 'Cryptographic double-spend guard with zero tx-graph link', '#34d399'],
+        ['3', 'Discovery PK', 'Private scanning of incoming shielded notes on indexer', '#38bdf8'],
+        ['4', 'Encryption PK', 'End-to-end encrypted asset, amount & memo delivery', '#fbbf24'],
+      ];
+      rows.forEach(([n, name, desc, color], i) => {
+        const y = 266 + i * 68;
+        const active = lt > i * 0.6;
+        rr(102, y, 1076, 54, 11, '#0b101d', active ? color : 'rgba(148,163,184,0.14)', 1.2);
+        rr(118, y + 12, 30, 30, 8, color, null);
+        ctx.fillStyle = '#090d16'; ctx.font = '800 15px Inter, Segoe UI, sans-serif';
+        ctx.fillText(n, 128, y + 32);
+        ctx.fillStyle = '#f8fafc'; ctx.font = '700 17px Inter, Segoe UI, sans-serif';
+        ctx.fillText(name, 166, y + 33);
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '400 15.5px Inter, Segoe UI, sans-serif';
+        ctx.fillText(desc, 360, y + 33);
+      });
+    }
+
+    function sceneCompare() {
+      ctx.fillStyle = '#eef2ff';
+      ctx.font = '700 34px Inter, Segoe UI, sans-serif';
+      ctx.fillText("4. What's Hidden? — Public ERC-20 vs. AnomaPay", 72, 166);
+
+      rr(72, 198, 1136, 356, 16, 'rgba(16,22,36,0.92)', 'rgba(148,163,184,0.2)', 1);
+      const data = [
+        ['Sender Wallet & History', 'PUBLIC FOREVER', 'SHIELDED (Nullifiers)', true],
+        ['Recipient Wallet', 'PUBLIC FOREVER', 'SHIELDED (Encrypted Note)', true],
+        ['Transfer Amount', 'PUBLIC FOREVER', 'ENCRYPTED COMMITMENT', true],
+        ['Invoice Memo / Reason', 'LOGGED ON SERVERS', 'ZERO-DB #pay= AES-GCM', true],
+        ['Multi-Recipient Payroll', 'EXPOSES FULL TABLE', 'ATOMIC SHIELDED BATCH', true],
+        ['Timing Correlation Risk', 'HIGH', 'MITIGATE (Avoid exact wraps)', false],
+      ];
+      ctx.fillStyle = '#94a3b8'; ctx.font = '700 12.5px ui-monospace, Menlo, monospace';
+      ctx.fillText('DATA FIELD', 102, 232);
+      ctx.fillText('STANDARD PUBLIC ERC-20 / BEP-20', 430, 232);
+      ctx.fillText('ANOMAPAY + WHISPERPAY', 810, 232);
+
+      data.forEach(([field, pub, priv, good], i) => {
+        const y = 250 + i * 48;
+        ctx.fillStyle = 'rgba(148,163,184,0.12)'; ctx.fillRect(102, y, 1076, 1);
+        ctx.fillStyle = '#f1f5f9'; ctx.font = '600 15.5px Inter, Segoe UI, sans-serif';
+        ctx.fillText(field, 102, y + 31);
+
+        rr(430, y + 9, 240, 29, 999, 'rgba(244,63,94,0.14)', 'rgba(244,63,94,0.35)', 1);
+        ctx.fillStyle = '#fda4af'; ctx.font = '700 12px ui-monospace, Menlo, monospace';
+        ctx.fillText(pub, 446, y + 28);
+
+        rr(810, y + 9, 320, 29, 999, good ? 'rgba(16,185,129,0.14)' : 'rgba(245,158,11,0.14)', good ? 'rgba(16,185,129,0.4)' : 'rgba(245,158,11,0.4)', 1);
+        ctx.fillStyle = good ? '#6ee7b7' : '#fcd34d';
+        ctx.font = '700 12px ui-monospace, Menlo, monospace';
+        ctx.fillText(priv, 826, y + 28);
+      });
+    }
+
+    function sceneBatch() {
+      ctx.fillStyle = '#eef2ff';
+      ctx.font = '700 34px Inter, Segoe UI, sans-serif';
+      ctx.fillText('5. Batch Payout Composer & Live Hackathon Demo', 72, 166);
+
+      rr(72, 198, 610, 344, 16, 'rgba(16,22,36,0.92)', 'rgba(16,185,129,0.4)', 1);
+      ctx.fillStyle = '#6ee7b7'; ctx.font = '700 13px ui-monospace, Menlo, monospace';
+      ctx.fillText('✓ 3 VALID, 0 INVALID · TOTAL: 830 USDC', 100, 232);
+
+      const rows = [
+        ['Alice (Frontend Sprint)', '250 USDC', 'Valid ✓'],
+        ['Bob (UI Icons)', '180 USDC', 'Valid ✓'],
+        ['Carol (Contract Review)', '400 USDC', 'Valid ✓'],
+      ];
+      rows.forEach(([a, b, c], i) => {
+        const y = 256 + i * 58;
+        rr(100, y, 554, 46, 10, '#0a0f1a', 'rgba(148,163,184,0.16)', 1);
+        ctx.fillStyle = '#e2e8f0'; ctx.font = '600 14.5px Inter, Segoe UI, sans-serif';
+        ctx.fillText(a, 118, y + 29);
+        ctx.fillStyle = '#c7d2fe'; ctx.font = '700 14px ui-monospace, Menlo, monospace';
+        ctx.fillText(b, 430, y + 29);
+        ctx.fillStyle = '#6ee7b7';
+        ctx.fillText(c, 560, y + 29);
+      });
+      ctx.fillStyle = '#94a3b8'; ctx.font = '500 13px ui-monospace, Menlo, monospace';
+      ctx.fillText('Exports unsigned SDK draft JSON (receiverKeys included)', 100, 468);
+      ctx.fillText('Ready for ParametersDraftResolver + PayloadBuilder', 100, 494);
+
+      // CTA Card
+      const ctaGrad = ctx.createLinearGradient(712, 198, 1208, 542);
+      ctaGrad.addColorStop(0, '#171c36');
+      ctaGrad.addColorStop(1, '#10262a');
+      rr(712, 198, 496, 344, 16, ctaGrad, 'rgba(129,140,248,0.45)', 1.5);
+      ctx.fillStyle = '#eef2ff'; ctx.font = '800 32px Inter, Segoe UI, sans-serif';
+      ctx.fillText('Try WhisperPay Live', 748, 266);
+      ctx.fillStyle = '#6ee7b7'; ctx.font = '600 19px ui-monospace, Menlo, monospace';
+      ctx.fillText('whisperpay-anoma.vercel.app', 748, 316);
+      ctx.fillStyle = '#a5b4fc'; ctx.font = '600 16.5px ui-monospace, Menlo, monospace';
+      ctx.fillText('github.com/beyrami1998/', 748, 372);
+      ctx.fillText('whisperpay-anoma', 748, 398);
+
+      rr(748, 442, 420, 56, 12, 'rgba(16,185,129,0.16)', 'rgba(16,185,129,0.45)', 1);
+      ctx.fillStyle = '#d1fae5'; ctx.font = '700 15px Inter, Segoe UI, sans-serif';
+      ctx.fillText('AnomaPay Track · BNB Privacy Hackathon', 782, 476);
+    }
+
+    function render(t) {
+      const s = SCENES.find((x) => t >= x.start && t < x.end) || SCENES[SCENES.length - 1];
+      const lt = Math.max(0, t - s.start);
+      drawBg(t);
+      drawTopChrome(s.label);
+      if (s.id === 0) sceneHook(lt);
+      else if (s.id === 1) sceneKeyring(lt);
+      else if (s.id === 2) sceneLink(lt);
+      else if (s.id === 3) sceneXray(lt);
+      else if (s.id === 4) sceneCompare();
+      else sceneBatch();
+      drawSubtitle(t);
+      drawProgress(t);
+    }
+
+    function fmt(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateUI(t) {
+      document.getElementById('status').textContent = `${isRecording ? 'REC ● ' : isPlaying ? 'PLAY ' : 'Ready — '}${fmt(t)} / 01:30`;
+      const active = SCENES.findIndex((x) => t >= x.start && t < x.end);
+      [...pillsEl.children].forEach((el, i) => el.classList.toggle('active', i === (active === -1 ? 5 : active)));
+    }
+
+    let currentTime = 0, isPlaying = false, isRecording = false, raf = null, lastTs = 0;
+
+    function createAmbientAudio() {
+      const ac = new (window.AudioContext || window.webkitAudioContext)();
+      const dest = ac.createMediaStreamDestination();
+      const master = ac.createGain();
+      master.gain.value = 0.045;
+      master.connect(dest);
+      master.connect(ac.destination);
+
+      const freqs = [220, 277.18, 329.63, 440];
+      freqs.forEach((f, i) => {
+        const osc = ac.createOscillator();
+        const g = ac.createGain();
+        osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+        osc.frequency.value = f;
+        g.gain.value = i === 0 ? 0.45 : 0.2;
+        osc.connect(g); g.connect(master);
+        osc.start();
+      });
+      return { ac, dest, stop: () => ac.close() };
+    }
+
+    function tick(ts) {
+      if (!isPlaying && !isRecording) return;
+      if (!lastTs) lastTs = ts;
+      const dt = (ts - lastTs) / 1000;
+      lastTs = ts;
+      currentTime += dt;
+      if (currentTime >= DURATION) {
+        currentTime = DURATION;
+        render(currentTime);
+        updateUI(currentTime);
+        if (isRecording && recorder && recorder.state !== 'inactive') recorder.stop();
+        isPlaying = false;
+        isRecording = false;
+        document.getElementById('startBtn').disabled = false;
+        document.getElementById('previewBtn').disabled = false;
+        return;
+      }
+      render(currentTime);
+      updateUI(currentTime);
+      raf = requestAnimationFrame(tick);
+    }
+
+    let recorder = null, audioCtxHandle = null;
+
+    document.getElementById('previewBtn').onclick = () => {
+      if (isRecording) return;
+      currentTime = 0; lastTs = 0; isPlaying = true;
+      requestAnimationFrame(tick);
+    };
+
+    document.getElementById('startBtn').onclick = () => {
+      document.getElementById('startBtn').disabled = true;
+      document.getElementById('previewBtn').disabled = true;
+      currentTime = 0; lastTs = 0; isRecording = true; isPlaying = true;
+
+      const stream = canvas.captureStream(30);
+      if (document.getElementById('audioToggle').checked) {
+        audioCtxHandle = createAmbientAudio();
+        audioCtxHandle.dest.stream.getAudioTracks().forEach((tr) => stream.addTrack(tr));
+      }
+
+      const chunks = [];
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+        ? 'video/webm;codecs=vp9,opus'
+        : 'video/webm';
+      recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3_500_000 });
+      recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+      recorder.onstop = () => {
+        if (audioCtxHandle) { audioCtxHandle.stop(); audioCtxHandle = null; }
+        const blob = new Blob(chunks, { type: 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'whisperpay-anomapay-demo.webm';
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById('status').textContent = 'Saved whisperpay-anomapay-demo.webm ✓';
+      };
+      recorder.start();
+      requestAnimationFrame(tick);
+    };
+
+    render(0);
+    updateUI(0);
+  </script>
+</body>
+</html>

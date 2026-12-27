@@ -1,0 +1,47 @@
+1
+00:00:00,300 --> 00:00:06,800
+Most Web3 privacy tools fail because users cannot see what leaks before they pay.
+
+2
+00:00:07,000 --> 00:00:13,800
+Meet WhisperPay: zero-DB shielded payment links built on @anomaorg/anoma-app-sdk.
+
+3
+00:00:14,300 --> 00:00:21,800
+First, WhisperPay initializes real AnomaPay Rust-to-WASM bindings right inside the browser.
+
+4
+00:00:22,000 --> 00:00:29,800
+One click derives a 4-key keyring and encodes a verified 135-byte AnomaPay PayAddress.
+
+5
+00:00:30,300 --> 00:00:38,800
+Next, invoice details are encrypted client-side with AES-GCM via the AnomaPay SDK.
+
+6
+00:00:39,000 --> 00:00:47,800
+The key lives only in the URL #pay= fragment—so servers see zero bytes and open a local checkout.
+
+7
+00:00:48,300 --> 00:00:55,000
+Pay Address X-Ray decodes any 135-byte PayAddress into its 4 cryptographic public keys.
+
+8
+00:00:55,200 --> 00:01:01,800
+Authority, Nullifier CNK, Discovery, and Encryption—each explained in plain English.
+
+9
+00:01:02,300 --> 00:01:09,000
+What is Hidden? compares standard public ERC-20 transfers against AnomaPay shielded flows.
+
+10
+00:01:09,200 --> 00:01:15,800
+Even timing-correlation risks are surfaced clearly before a user sends funds.
+
+11
+00:01:16,300 --> 00:01:23,200
+Finally, Batch Payout Composer validates CSV lists and exports unsigned multi-receiver JSON.
+
+12
+00:01:23,400 --> 00:01:29,600
+Try WhisperPay live at whisperpay-anoma.vercel.app — open source on GitHub.
