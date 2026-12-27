@@ -350,11 +350,14 @@
 
       const pills = ['135-byte PayAddress', 'Client-side AES-GCM', '4-Key X-Ray', 'Batch Payout Draft'];
       pills.forEach((p, i) => {
-        const px = 72 + i * 212;
-        rr(px, 386, 198, 42, 10, 'rgba(18,24,40,0.9)', 'rgba(129,140,248,0.35)', 1);
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const px = 72 + col * 316;
+        const py = 384 + row * 56;
+        rr(px, py, 300, 44, 10, 'rgba(18,24,40,0.9)', 'rgba(129,140,248,0.35)', 1);
         ctx.fillStyle = '#e0e7ff';
-        ctx.font = '600 14.5px ui-monospace, Menlo, monospace';
-        ctx.fillText(p, px + 14, 412);
+        ctx.font = '600 15px ui-monospace, Menlo, monospace';
+        ctx.fillText(p, px + 18, py + 28);
       });
 
       // Right mini preview card
@@ -826,23 +829,28 @@
       }
 
       const chunks = [];
-      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
-        ? 'video/webm;codecs=vp9,opus'
-        : 'video/webm';
-      recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3_500_000 });
+      const candidates = [
+        { mime: 'video/mp4;codecs=avc1.42E01E,mp4a.40.2', ext: 'mp4' },
+        { mime: 'video/mp4', ext: 'mp4' },
+        { mime: 'video/webm;codecs=vp8,opus', ext: 'webm' },
+        { mime: 'video/webm;codecs=vp8', ext: 'webm' },
+        { mime: 'video/webm', ext: 'webm' },
+      ];
+      const chosen = candidates.find((c) => MediaRecorder.isTypeSupported(c.mime)) || { mime: 'video/webm', ext: 'webm' };
+      recorder = new MediaRecorder(stream, { mimeType: chosen.mime, videoBitsPerSecond: 4_500_000 });
       recorder.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
       recorder.onstop = () => {
         if (audioCtxHandle) { audioCtxHandle.stop(); audioCtxHandle = null; }
-        const blob = new Blob(chunks, { type: 'video/webm' });
+        const blob = new Blob(chunks, { type: chosen.mime });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'whisperpay-anomapay-demo.webm';
+        a.download = `whisperpay-anomapay-demo.${chosen.ext}`;
         a.click();
         URL.revokeObjectURL(url);
-        document.getElementById('status').textContent = 'Saved whisperpay-anomapay-demo.webm ✓';
+        document.getElementById('status').textContent = `Saved whisperpay-anomapay-demo.${chosen.ext} ✓`;
       };
-      recorder.start();
+      recorder.start(1000);
       requestAnimationFrame(tick);
     };
 
