@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WhisperPay — 90s Studio Demo Video Generator (AnomaPay Track)</title>
+  <title>WhisperPay — 90s Pitch Video Studio (AnomaPay Track)</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -15,9 +15,10 @@
       justify-content: center;
       padding: 24px 16px;
       background:
-        radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.22), transparent 42%),
-        radial-gradient(circle at 86% 24%, rgba(16, 185, 129, 0.18), transparent 45%),
-        linear-gradient(155deg, #090c13 0%, #101524 55%, #0b101b 100%);
+        radial-gradient(circle at 12% 18%, rgba(244, 114, 182, 0.16), transparent 40%),
+        radial-gradient(circle at 86% 24%, rgba(56, 189, 248, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.14), transparent 45%),
+        #070a12;
       color: #f1f5f9;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
     }
@@ -37,10 +38,10 @@
       padding: 5px 14px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       font-size: 12px;
       font-weight: 600;
-      color: #c7d2fe;
+      color: #e2e8f0;
       margin-bottom: 8px;
     }
     .dot {
@@ -52,9 +53,9 @@
     }
     h1 {
       margin: 0 0 6px;
-      font-size: 25px;
+      font-size: 26px;
       letter-spacing: -0.02em;
-      background: linear-gradient(95deg, #eef2ff 0%, #a5b4fc 45%, #6ee7b7 100%);
+      background: linear-gradient(95deg, #fff 0%, #fda4af 30%, #a5b4fc 65%, #6ee7b7 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -67,7 +68,7 @@
       gap: 10px;
       padding: 12px 16px;
       border-radius: 14px;
-      background: rgba(18, 23, 38, 0.85);
+      background: rgba(15, 20, 34, 0.88);
       border: 1px solid rgba(148, 163, 184, 0.18);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
@@ -81,14 +82,14 @@
       transition: transform 0.14s ease, filter 0.14s ease, opacity 0.14s ease;
     }
     #startBtn {
-      background: linear-gradient(135deg, #6366f1 0%, #10b981 100%);
+      background: linear-gradient(135deg, #ec4899 0%, #6366f1 55%, #10b981 100%);
       color: #fff;
-      box-shadow: 0 8px 22px rgba(99, 102, 241, 0.32);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
     }
     #previewBtn {
       background: rgba(255, 255, 255, 0.08);
       color: #eef2ff;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
     button:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -105,7 +106,7 @@
       cursor: pointer;
     }
     #status {
-      min-width: 180px;
+      min-width: 195px;
       text-align: center;
       font-size: 12.5px;
       color: #a5b4fc;
@@ -114,8 +115,8 @@
     .canvas-frame {
       padding: 9px;
       border-radius: 20px;
-      background: linear-gradient(135deg, rgba(99, 102, 241, 0.32), rgba(16, 185, 129, 0.24));
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.3), rgba(99, 102, 241, 0.3), rgba(16, 185, 129, 0.3));
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
       max-width: 100%;
     }
     canvas {
@@ -131,13 +132,13 @@
       gap: 8px;
     }
     .pill {
-      padding: 6px 13px;
+      padding: 7px 13px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
       color: #cbd5e1;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       cursor: pointer;
     }
     .pill.active, .pill:hover {
@@ -152,16 +153,16 @@
     <div class="header">
       <div class="eyebrow"><span class="dot"></span> BNB Privacy Hackathon · AnomaPay Track ($10,000)</div>
       <h1>WhisperPay — 90s Pitch Video Studio</h1>
-      <p>1280×720 HD WebM · Real @anomaorg/anoma-app-sdk@2.0.1 Walkthrough · Burned-in Subtitles + Ambient Audio</p>
+      <p>6 Distinct Visual Scenes · 1280×720 HD · MP4/VP8 LinkedIn-Safe · 112 BPM Tech Synth or Custom MP3</p>
     </div>
 
     <div class="toolbar">
-      <button id="startBtn">● Record &amp; Download (90s .webm)</button>
+      <button id="startBtn">● Record &amp; Download (90s)</button>
       <button id="previewBtn">▶ Preview</button>
       <label class="toggle"><input type="checkbox" id="audioToggle" checked /> Tech Synth Music</label>
-      <label class="toggle" title="Optional: drop The Complex.mp3 or any CC audio file">
+      <label class="toggle" title="Optional: load The Complex.mp3 or any CC audio file">
         <span>♪ Custom MP3</span>
-        <input type="file" id="mp3Input" accept="audio/*" style="max-width:140px;font-size:11px;color:#cbd5e1;" />
+        <input type="file" id="mp3Input" accept="audio/*" style="max-width:138px;font-size:11px;color:#cbd5e1;" />
       </label>
       <label class="toggle"><input type="checkbox" id="subToggle" checked /> Subtitles</label>
       <span id="status">Ready — 00:00 / 01:30</span>
@@ -181,12 +182,12 @@
     const DURATION = 90.0;
 
     const SCENES = [
-      { id: 0, start: 0, end: 14, label: '1. Hook & Problem' },
-      { id: 1, start: 14, end: 30, label: '2. 4-Key Identity & WASM' },
-      { id: 2, start: 30, end: 48, label: '3. Zero-DB #pay= Link' },
-      { id: 3, start: 48, end: 62, label: '4. Pay Address X-Ray' },
-      { id: 4, start: 62, end: 76, label: "5. What's Hidden?" },
-      { id: 5, start: 76, end: 90, label: '6. Batch Payout & Live CTA' },
+      { id: 0, start: 0, end: 14, label: '1. Hook' },
+      { id: 1, start: 14, end: 30, label: '2. Key Tree' },
+      { id: 2, start: 30, end: 48, label: '3. #pay= Checkout' },
+      { id: 3, start: 48, end: 62, label: '4. Laser X-Ray' },
+      { id: 4, start: 62, end: 76, label: '5. VS Arena' },
+      { id: 5, start: 76, end: 90, label: '6. Batch & Finale' },
     ];
 
     const SUBS = [
@@ -195,9 +196,9 @@
       [14.3, 21.8, 'First, WhisperPay initializes real AnomaPay Rust-to-WASM bindings right inside the browser.'],
       [22.0, 29.8, 'One click derives a 4-key keyring and encodes a verified 135-byte AnomaPay PayAddress.'],
       [30.3, 38.8, 'Next, invoice details are encrypted client-side with AES-GCM via the AnomaPay SDK.'],
-      [39.0, 47.8, 'The key lives only in the URL #pay= fragment—so servers see zero bytes and open a local checkout.'],
+      [39.0, 47.8, 'The key lives only in the URL fragment — servers see zero bytes and open a local checkout.'],
       [48.3, 55.0, 'Pay Address X-Ray decodes any 135-byte PayAddress into its 4 cryptographic public keys.'],
-      [55.2, 61.8, 'Authority, Nullifier CNK, Discovery, and Encryption—each explained in plain English.'],
+      [55.2, 61.8, 'Authority, Nullifier CNK, Discovery, and Encryption — each explained in plain English.'],
       [62.3, 69.0, 'What is Hidden? compares standard public ERC-20 transfers against AnomaPay shielded flows.'],
       [69.2, 75.8, 'Even timing-correlation risks are surfaced clearly before a user sends funds.'],
       [76.3, 83.2, 'Finally, Batch Payout Composer validates CSV lists and exports unsigned multi-receiver JSON.'],
@@ -211,7 +212,7 @@
       b.textContent = s.label;
       b.onclick = () => {
         if (isRecording) return;
-        currentTime = s.start + 0.4;
+        currentTime = s.start + 1.2;
         render(currentTime);
         updateUI(currentTime);
       };
@@ -225,71 +226,499 @@
       if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
     }
 
-    function drawBg(t) {
+    function ease(p) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, p)), 3); }
+
+    function orb(x, y, r, color) {
+      const g = ctx.createRadialGradient(x, y, 4, x, y, r);
+      g.addColorStop(0, color);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    function drawCornerBrand() {
+      rr(44, 24, 30, 30, 8, 'rgba(255,255,255,0.14)', 'rgba(255,255,255,0.22)', 1);
+      ctx.fillStyle = '#fff';
+      ctx.font = '800 16px Inter, Segoe UI, sans-serif';
+      ctx.fillText('W', 51.5, 45);
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.font = '700 15px Inter, Segoe UI, sans-serif';
+      ctx.fillText('WhisperPay', 84, 44);
+    }
+
+    /* ============ SCENE 1: HERO POSTER (Warm Plum / Sunset / Indigo) ============ */
+    function sceneHook(t, lt) {
       const bg = ctx.createLinearGradient(0, 0, W, H);
-      bg.addColorStop(0, '#090d16');
-      bg.addColorStop(0.55, '#0f1629');
-      bg.addColorStop(1, '#09111c');
+      bg.addColorStop(0, '#120826');
+      bg.addColorStop(0.55, '#1d1035');
+      bg.addColorStop(1, '#091926');
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
-      // Soft ambient orbs
-      const ox1 = 220 + Math.sin(t * 0.35) * 60;
-      const oy1 = 160 + Math.cos(t * 0.28) * 35;
-      const g1 = ctx.createRadialGradient(ox1, oy1, 10, ox1, oy1, 340);
-      g1.addColorStop(0, 'rgba(99,102,241,0.22)');
-      g1.addColorStop(1, 'rgba(99,102,241,0)');
-      ctx.fillStyle = g1;
-      ctx.fillRect(0, 0, W, H);
+      orb(280 + Math.sin(t * 0.4) * 50, 210, 380, 'rgba(236,72,153,0.28)');
+      orb(980 + Math.cos(t * 0.35) * 40, 380, 420, 'rgba(56,189,248,0.24)');
 
-      const ox2 = 1040 + Math.cos(t * 0.3) * 50;
-      const oy2 = 520 + Math.sin(t * 0.32) * 40;
-      const g2 = ctx.createRadialGradient(ox2, oy2, 10, ox2, oy2, 360);
-      g2.addColorStop(0, 'rgba(16,185,129,0.18)');
-      g2.addColorStop(1, 'rgba(16,185,129,0)');
-      ctx.fillStyle = g2;
-      ctx.fillRect(0, 0, W, H);
+      // Orbiting cryptographic ring on the right
+      const cx = 640, cy = 280;
+      ctx.save();
+      ctx.translate(cx, cy);
+      [190, 260, 330].forEach((rad, i) => {
+        ctx.beginPath();
+        ctx.arc(0, 0, rad, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255,255,255,${0.08 - i * 0.015})`;
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash(i === 1 ? [8, 12] : []);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        const ang = t * (0.45 - i * 0.12) + i * 2.1;
+        const px = Math.cos(ang) * rad, py = Math.sin(ang) * rad;
+        ctx.beginPath();
+        ctx.arc(px, py, 5, 0, Math.PI * 2);
+        ctx.fillStyle = ['#f472b6', '#818cf8', '#34d399'][i];
+        ctx.fill();
+      });
+      ctx.restore();
 
-      // Subtle grid
-      ctx.strokeStyle = 'rgba(148,163,184,0.045)';
-      ctx.lineWidth = 1;
-      for (let x = 0; x < W; x += 64) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
-      }
-      for (let y = 0; y < H; y += 64) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-      }
+      const a = ease(lt / 0.8);
+      ctx.save(); ctx.globalAlpha = a; ctx.textAlign = 'center';
+
+      rr(486, 86, 308, 32, 999, 'rgba(236,72,153,0.18)', 'rgba(244,114,182,0.5)', 1);
+      ctx.fillStyle = '#fbcfe8';
+      ctx.font = '700 12.5px ui-monospace, Menlo, monospace';
+      ctx.fillText('ANOMAPAY TRACK · $10,000 POOL', 640, 107);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 74px Inter, Segoe UI, sans-serif';
+      ctx.fillText('WhisperPay', 640, 224);
+
+      const tg = ctx.createLinearGradient(340, 0, 940, 0);
+      tg.addColorStop(0, '#f9a8d4');
+      tg.addColorStop(0.5, '#a5b4fc');
+      tg.addColorStop(1, '#6ee7b7');
+      ctx.fillStyle = tg;
+      ctx.font = '700 34px Inter, Segoe UI, sans-serif';
+      ctx.fillText('Onchain Privacy, Shared in One Link.', 640, 282);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '400 20px Inter, Segoe UI, sans-serif';
+      ctx.fillText('Zero database · Zero server logs · Real @anomaorg/anoma-app-sdk@2.0.1', 640, 330);
+
+      // 3 Floating glass metric tiles
+      const metrics = [
+        ['135 BYTES', 'Verified PayAddress', '#f472b6'],
+        ['0 BYTES', 'Seen by Host Server', '#34d399'],
+        ['536 kB WASM', 'ARM Bindings Live', '#38bdf8'],
+      ];
+      metrics.forEach(([big, sub, col], i) => {
+        const mx = 232 + i * 282;
+        rr(mx, 388, 252, 106, 16, 'rgba(15,20,38,0.68)', col, 1.4);
+        ctx.fillStyle = col;
+        ctx.font = '800 28px ui-monospace, Menlo, monospace';
+        ctx.fillText(big, mx + 126, 434);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '500 14.5px Inter, Segoe UI, sans-serif';
+        ctx.fillText(sub, mx + 126, 468);
+      });
+
+      ctx.restore();
+      ctx.textAlign = 'left';
     }
 
-    function drawTopChrome(sceneLabel) {
-      rr(52, 28, 36, 36, 10, '#6366f1', null);
-      ctx.fillStyle = '#fff';
-      ctx.font = '700 20px Inter, Segoe UI, sans-serif';
-      ctx.fillText('W', 60.5, 53);
+    /* ============ SCENE 2: CRYPTO KEY TREE (Deep Emerald Blueprint) ============ */
+    function sceneKeyTree(t, lt) {
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#041411');
+      bg.addColorStop(1, '#07241e');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
 
-      ctx.fillStyle = '#eef2ff';
-      ctx.font = '700 18px Inter, Segoe UI, sans-serif';
-      ctx.fillText('WhisperPay', 100, 48);
+      // Blueprint dot grid
+      ctx.fillStyle = 'rgba(52,211,153,0.12)';
+      for (let x = 32; x < W; x += 36) {
+        for (let y = 32; y < H; y += 36) {
+          ctx.fillRect(x, y, 2, 2);
+        }
+      }
+      orb(640, 320, 420, 'rgba(16,185,129,0.2)');
+      drawCornerBrand();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = '700 13px ui-monospace, Menlo, monospace';
+      ctx.fillText('REAL RUST → WASM ARM BINDINGS', 640, 96);
+      ctx.fillStyle = '#f0fdf4';
+      ctx.font = '800 40px Inter, Segoe UI, sans-serif';
+      ctx.fillText('One Seed Forks Into 4 Separate Keys', 640, 142);
+
+      // Center root node
+      const rootX = 240, rootY = 344;
+      rr(86, 290, 290, 108, 18, 'rgba(6,78,59,0.72)', '#34d399', 2);
+      ctx.fillStyle = '#a7f3d0';
+      ctx.font = '700 12px ui-monospace, Menlo, monospace';
+      ctx.fillText('CSPRNG / PASSPHRASE', 231, 326);
+      ctx.fillStyle = '#fff';
+      ctx.font = '800 22px Inter, Segoe UI, sans-serif';
+      ctx.fillText('AnomaPay Seed', 231, 358);
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = '500 13px ui-monospace, Menlo, monospace';
+      ctx.fillText('createUserKeyring()', 231, 381);
+
+      const leaves = [
+        ['Authority PK', 'secp256k1 · Spend permission', '#a78bfa', 180],
+        ['Nullifier CNK', 'Unlinked double-spend guard', '#34d399', 286],
+        ['Discovery PK', 'Private incoming note scan', '#38bdf8', 392],
+        ['Encryption PK', 'Receiver-only note decrypt', '#fbbf24', 498],
+      ];
+      leaves.forEach(([title, desc, col, ly], i) => {
+        const show = ease((lt - 0.35 - i * 0.35) / 0.5);
+        // Smooth bezier wire
+        ctx.beginPath();
+        ctx.moveTo(376, rootY);
+        ctx.bezierCurveTo(475, rootY, 470, ly + 36, 560, ly + 36);
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 2.6;
+        ctx.globalAlpha = 0.25 + 0.75 * show;
+        ctx.stroke();
+
+        // Traveling pulse dot
+        const u = ((t * 0.7 + i * 0.25) % 1);
+        const bx = Math.pow(1-u,3)*376 + 3*Math.pow(1-u,2)*u*475 + 3*(1-u)*u*u*470 + Math.pow(u,3)*560;
+        const by = Math.pow(1-u,3)*rootY + 3*Math.pow(1-u,2)*u*rootY + 3*(1-u)*u*u*(ly+36) + Math.pow(u,3)*(ly+36);
+        ctx.beginPath(); ctx.arc(bx, by, 5, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill();
+
+        // Leaf card
+        ctx.textAlign = 'left';
+        rr(560, ly, 390, 72, 14, 'rgba(4,24,20,0.9)', col, 1.6);
+        ctx.fillStyle = col;
+        ctx.font = '800 19px Inter, Segoe UI, sans-serif';
+        ctx.fillText(title, 584, ly + 31);
+        ctx.fillStyle = '#d1fae5';
+        ctx.font = '400 14.5px Inter, Segoe UI, sans-serif';
+        ctx.fillText(desc, 584, ly + 55);
+
+        // Converge into PayAddress pill
+        ctx.beginPath();
+        ctx.moveTo(950, ly + 36);
+        ctx.bezierCurveTo(1005, ly + 36, 1005, 344, 1044, 344);
+        ctx.strokeStyle = 'rgba(110,231,183,0.45)';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+        ctx.textAlign = 'center';
+      });
+
+      // Right output badge
+      rr(1044, 272, 174, 144, 18, 'rgba(16,185,129,0.18)', '#6ee7b7', 2);
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = '800 38px ui-monospace, Menlo, monospace';
+      ctx.fillText('135B', 1131, 336);
+      ctx.fillStyle = '#fff';
+      ctx.font = '700 15px Inter, Segoe UI, sans-serif';
+      ctx.fillText('PayAddress', 1131, 366);
+      ctx.fillStyle = '#a7f3d0';
+      ctx.font = '500 12px ui-monospace, Menlo, monospace';
+      ctx.fillText('Base58 Encoded', 1131, 390);
+      ctx.textAlign = 'left';
+    }
+
+    /* ============ SCENE 3: BRIGHT CHECKOUT CONTRAST (Light Glass Invoice!) ============ */
+    function sceneCheckout(t, lt) {
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#eef2ff');
+      bg.addColorStop(0.55, '#e0f2fe');
+      bg.addColorStop(1, '#ecfdf5');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Soft pastel blobs
+      orb(200, 180, 320, 'rgba(99,102,241,0.2)');
+      orb(1080, 480, 340, 'rgba(16,185,129,0.22)');
+
+      // Top browser URL bar highlighting #pay= fragment
+      rr(110, 48, 1060, 58, 14, '#ffffff', 'rgba(99,102,241,0.28)', 1.5);
+      ['#f43f5e', '#f59e0b', '#10b981'].forEach((c, i) => {
+        ctx.beginPath(); ctx.arc(140 + i * 20, 77, 6, 0, Math.PI * 2); ctx.fillStyle = c; ctx.fill();
+      });
+      ctx.font = '600 16px ui-monospace, Menlo, monospace';
+      ctx.fillStyle = '#334155';
+      ctx.fillText('whisperpay-anoma.vercel.app/', 210, 83);
+      rr(496, 61, 646, 32, 8, 'rgba(99,102,241,0.12)', 'rgba(99,102,241,0.35)', 1);
+      ctx.fillStyle = '#4f46e5';
+      ctx.fillText('#pay=txUtiUBHplnaOflTTklQIXGuf9B...0x116fd213aeff8956', 512, 82);
+
+      // Left privacy explainer
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 44px Inter, Segoe UI, sans-serif';
+      ctx.fillText('Zero-DB', 110, 212);
+      ctx.fillStyle = '#059669';
+      ctx.fillText('Private Checkout.', 110, 266);
+      ctx.fillStyle = '#475569';
+      ctx.font = '400 19px Inter, Segoe UI, sans-serif';
+      ctx.fillText('Browsers never send #fragments', 110, 314);
+      ctx.fillText('to the host server.', 110, 342);
+
+      // Server blindfold callout
+      rr(110, 384, 420, 128, 16, '#0f172a', 'rgba(15,23,42,0.1)', 1);
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = '700 13px ui-monospace, Menlo, monospace';
+      ctx.fillText('WHAT THE SERVER SEES', 138, 422);
+      ctx.fillStyle = '#fff';
+      ctx.font = '800 32px ui-monospace, Menlo, monospace';
+      ctx.fillText('0 BYTES', 138, 464);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '500 14px Inter, Segoe UI, sans-serif';
+      ctx.fillText('No amount · No memo · No PayAddress', 138, 492);
+
+      // Right crisp WHITE invoice checkout card
+      const slide = ease(lt / 0.8);
+      const cy = 148 + (1 - slide) * 40;
+      ctx.save(); ctx.globalAlpha = slide;
+      ctx.shadowColor = 'rgba(15,23,42,0.16)';
+      ctx.shadowBlur = 40;
+      ctx.shadowOffsetY = 18;
+      rr(610, cy, 560, 392, 22, '#ffffff', 'rgba(16,185,129,0.5)', 2);
+      ctx.shadowColor = 'transparent';
+
+      rr(644, cy + 28, 290, 30, 999, '#d1fae5', null);
+      ctx.fillStyle = '#047857';
+      ctx.font = '700 12.5px Inter, Segoe UI, sans-serif';
+      ctx.fillText('🔒 Decrypted Locally in Browser', 662, cy + 48);
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '600 15px Inter, Segoe UI, sans-serif';
+      ctx.fillText('Freelance Design Milestone', 644, cy + 96);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 62px Inter, Segoe UI, sans-serif';
+      ctx.fillText('150 USDC', 644, cy + 166);
+
+      rr(644, cy + 194, 492, 68, 12, '#f8fafc', '#cbd5e1', 1);
+      ctx.fillStyle = '#64748b';
+      ctx.font = '700 11px ui-monospace, Menlo, monospace';
+      ctx.fillText('PRIVATE MEMO (AES-GCM ENCRYPTED)', 662, cy + 218);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '600 16px Inter, Segoe UI, sans-serif';
+      ctx.fillText('Invoice #204 — confidential contractor payout', 662, cy + 245);
+
+      rr(644, cy + 280, 492, 52, 12, '#10b981', null);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 16px Inter, Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Copy Verified 135-byte PayAddress', 890, cy + 312);
+      ctx.textAlign = 'left';
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '500 12.5px ui-monospace, Menlo, monospace';
+      ctx.fillText('4h2DH3hNJNmfy9NDFLETtqdprXbKqSxMow...gG1BnNQkx', 644, cy + 362);
+      ctx.restore();
+    }
+
+    /* ============ SCENE 4: LASER PAYADDRESS X-RAY (Electric Cyan Scanner) ============ */
+    function sceneXray(t, lt) {
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#030b17');
+      bg.addColorStop(1, '#071c2e');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      orb(640, 250, 460, 'rgba(14,165,233,0.22)');
+      drawCornerBrand();
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '700 13px ui-monospace, Menlo, monospace';
+      ctx.fillText('decodePayAddress() · 135 BYTES UNPACKED', 640, 96);
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = '800 42px Inter, Segoe UI, sans-serif';
+      ctx.fillText('Pay Address X-Ray Scanner', 640, 144);
+
+      // Byte bar with 4 color segments
+      const bx = 90, by = 196, bw = 1100, bh = 86;
+      rr(bx, by, bw, bh, 16, '#0b1628', 'rgba(56,189,248,0.4)', 1.5);
+      const segs = [
+        { label: 'AUTHORITY PK', w: 270, col: '#818cf8', desc: 'Spend Authorization\n(secp256k1)' },
+        { label: 'NULLIFIER CNK', w: 265, col: '#34d399', desc: 'Double-Spend Guard\n(Unlinked)' },
+        { label: 'DISCOVERY PK', w: 265, col: '#38bdf8', desc: 'Private Note Scan\n(Indexer)' },
+        { label: 'ENCRYPTION PK', w: 264, col: '#fbbf24', desc: 'Receiver Decrypt\n(Confidential)' },
+      ];
+      let sx = bx + 12;
+      segs.forEach((sg, i) => {
+        rr(sx, by + 12, sg.w, bh - 24, 10, sg.col + '26', sg.col, 1.5);
+        ctx.fillStyle = sg.col;
+        ctx.font = '800 14px ui-monospace, Menlo, monospace';
+        ctx.fillText(sg.label, sx + sg.w / 2, by + 48);
+
+        // Callout card directly below each segment
+        const cy = 324;
+        ctx.beginPath();
+        ctx.moveTo(sx + sg.w / 2, by + bh);
+        ctx.lineTo(sx + sg.w / 2, cy);
+        ctx.strokeStyle = sg.col;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        rr(sx, cy, sg.w, 164, 14, 'rgba(9,19,36,0.9)', sg.col + '99', 1.4);
+        ctx.fillStyle = sg.col;
+        ctx.font = '800 18px Inter, Segoe UI, sans-serif';
+        ctx.fillText(`0${i + 1}`, sx + sg.w / 2, cy + 38);
+        ctx.fillStyle = '#fff';
+        ctx.font = '700 17px Inter, Segoe UI, sans-serif';
+        const lines = sg.desc.split('\n');
+        lines.forEach((l, li) => ctx.fillText(l, sx + sg.w / 2, cy + 78 + li * 26));
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '500 12.5px ui-monospace, Menlo, monospace';
+        ctx.fillText('Decoded locally ✓', sx + sg.w / 2, cy + 140);
+
+        sx += sg.w + 4;
+      });
+
+      // Sweeping vertical cyan laser scan beam
+      const scanX = bx + ((t * 210) % bw);
+      const lg = ctx.createLinearGradient(scanX - 36, 0, scanX + 36, 0);
+      lg.addColorStop(0, 'rgba(56,189,248,0)');
+      lg.addColorStop(0.5, 'rgba(125,211,252,0.55)');
+      lg.addColorStop(1, 'rgba(56,189,248,0)');
+      ctx.fillStyle = lg;
+      ctx.fillRect(scanX - 36, by - 14, 72, bh + 28);
+      ctx.fillStyle = '#e0f2fe';
+      ctx.fillRect(scanX - 1.5, by - 14, 3, bh + 28);
+
+      ctx.textAlign = 'left';
+    }
+
+    /* ============ SCENE 5: VS ARENA (Coral Red vs Emerald) ============ */
+    function sceneArena(t, lt) {
+      // Split background!
+      const leftBg = ctx.createLinearGradient(0, 0, W / 2, H);
+      leftBg.addColorStop(0, '#2a0915');
+      leftBg.addColorStop(1, '#14060c');
+      ctx.fillStyle = leftBg;
+      ctx.fillRect(0, 0, W / 2, H);
+
+      const rightBg = ctx.createLinearGradient(W / 2, 0, W, H);
+      rightBg.addColorStop(0, '#042419');
+      rightBg.addColorStop(1, '#061510');
+      ctx.fillStyle = rightBg;
+      ctx.fillRect(W / 2, 0, W / 2, H);
+
+      // Center divider
+      ctx.fillStyle = 'rgba(255,255,255,0.14)';
+      ctx.fillRect(W / 2 - 1, 0, 2, H);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fda4af';
+      ctx.font = '800 14px ui-monospace, Menlo, monospace';
+      ctx.fillText('TRANSPARENT BY DEFAULT', 320, 96);
+      ctx.fillStyle = '#fff';
+      ctx.font = '800 36px Inter, Segoe UI, sans-serif';
+      ctx.fillText('Public ERC-20 / BEP-20', 320, 142);
+
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = '800 14px ui-monospace, Menlo, monospace';
+      ctx.fillText('PRIVATE BY DEFAULT', 960, 96);
+      ctx.fillStyle = '#fff';
+      ctx.font = '800 36px Inter, Segoe UI, sans-serif';
+      ctx.fillText('AnomaPay + WhisperPay', 960, 142);
+
+      const leftItems = [
+        '✗  Sender balance exposed forever',
+        '✗  Recipient graph linked to payroll',
+        '✗  Invoice amount public to competitors',
+        '✗  Memo & IP logged on central server',
+        '✗  One batch tx leaks every salary',
+      ];
+      const rightItems = [
+        '✓  Unlinked nullifiers hide sender',
+        '✓  Encrypted notes hide recipient',
+        '✓  Amount sealed in commitment',
+        '✓  Zero-DB #pay= AES-GCM fragment',
+        '✓  Atomic multi-receiver shielded batch',
+      ];
+
+      ctx.textAlign = 'left';
+      leftItems.forEach((txt, i) => {
+        const y = 186 + i * 68;
+        rr(64, y, 512, 52, 12, 'rgba(244,63,94,0.14)', 'rgba(244,63,94,0.45)', 1.2);
+        ctx.fillStyle = '#ffe4e6';
+        ctx.font = '600 18px Inter, Segoe UI, sans-serif';
+        ctx.fillText(txt, 88, y + 33);
+      });
+      rightItems.forEach((txt, i) => {
+        const y = 186 + i * 68;
+        rr(704, y, 512, 52, 12, 'rgba(16,185,129,0.15)', 'rgba(16,185,129,0.5)', 1.2);
+        ctx.fillStyle = '#d1fae5';
+        ctx.font = '600 18px Inter, Segoe UI, sans-serif';
+        ctx.fillText(txt, 728, y + 33);
+      });
+
+      // Center VS badge
+      ctx.beginPath(); ctx.arc(W / 2, 355, 36, 0, Math.PI * 2);
+      ctx.fillStyle = '#0f172a'; ctx.fill();
+      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fde68a';
+      ctx.font = '800 22px Inter, Segoe UI, sans-serif';
+      ctx.fillText('VS', W / 2, 363);
+      ctx.textAlign = 'left';
+    }
+
+    /* ============ SCENE 6: BATCH FLOW + GRAND FINALE ============ */
+    function sceneFinale(t, lt) {
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#0b1026');
+      bg.addColorStop(0.5, '#13163b');
+      bg.addColorStop(1, '#082026');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      orb(260, 260, 380, 'rgba(129,140,248,0.28)');
+      orb(980, 320, 420, 'rgba(16,185,129,0.26)');
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#a5b4fc';
+      ctx.font = '700 13px ui-monospace, Menlo, monospace';
+      ctx.fillText('BATCH PAYOUT COMPOSER + LIVE HACKATHON DEMO', 640, 82);
+
+      // 3 compact payout chips converging into total 830 USDC
+      const senders = [
+        ['Alice · Frontend', '250 USDC', 220],
+        ['Bob · UI Icons', '180 USDC', 498],
+        ['Carol · Review', '400 USDC', 776],
+      ];
+      senders.forEach(([n, amt, x]) => {
+        rr(x, 114, 248, 72, 14, 'rgba(255,255,255,0.06)', 'rgba(110,231,183,0.45)', 1.2);
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '600 14px Inter, Segoe UI, sans-serif';
+        ctx.fillText(n, x + 124, 144);
+        ctx.fillStyle = '#6ee7b7';
+        ctx.font = '800 20px ui-monospace, Menlo, monospace';
+        ctx.fillText(amt, x + 124, 172);
+      });
+
+      // Massive Finale Spotlight Card
+      const cg = ctx.createLinearGradient(210, 224, 1070, 520);
+      cg.addColorStop(0, 'rgba(99,102,241,0.24)');
+      cg.addColorStop(1, 'rgba(16,185,129,0.22)');
+      rr(210, 224, 860, 296, 26, cg, 'rgba(255,255,255,0.25)', 1.8);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 58px Inter, Segoe UI, sans-serif';
+      ctx.fillText('Try WhisperPay Live', 640, 308);
+
+      rr(350, 336, 580, 54, 999, 'rgba(16,185,129,0.22)', '#6ee7b7', 1.6);
+      ctx.fillStyle = '#ecfdf5';
+      ctx.font = '700 22px ui-monospace, Menlo, monospace';
+      ctx.fillText('whisperpay-anoma.vercel.app', 640, 371);
+
+      ctx.fillStyle = '#c7d2fe';
+      ctx.font = '600 18px ui-monospace, Menlo, monospace';
+      ctx.fillText('github.com/beyrami1998/whisperpay-anoma', 640, 434);
 
       ctx.fillStyle = '#94a3b8';
-      ctx.font = '500 12px ui-monospace, Menlo, monospace';
-      ctx.fillText('BNB Privacy Hackathon · AnomaPay Track', 100, 65);
+      ctx.font = '600 14.5px Inter, Segoe UI, sans-serif';
+      ctx.fillText('3 Valid Batch Recipients (830 USDC JSON Draft) · Open Source MIT · AnomaPay Track', 640, 480);
 
-      // Status pill
-      rr(968, 31, 260, 32, 999, 'rgba(16,185,129,0.13)', 'rgba(16,185,129,0.42)', 1);
-      ctx.beginPath();
-      ctx.arc(988, 47, 5, 0, Math.PI * 2);
-      ctx.fillStyle = '#10b981';
-      ctx.fill();
-      ctx.fillStyle = '#d1fae5';
-      ctx.font = '600 12.5px ui-monospace, Menlo, monospace';
-      ctx.fillText('ARM WASM SDK Ready', 1003, 51);
-
-      // Scene tag
-      rr(52, 82, 250, 26, 999, 'rgba(99,102,241,0.14)', 'rgba(129,140,248,0.3)', 1);
-      ctx.fillStyle = '#c7d2fe';
-      ctx.font = '600 12px Inter, Segoe UI, sans-serif';
-      ctx.fillText(sceneLabel.toUpperCase(), 66, 99);
+      ctx.textAlign = 'left';
     }
 
     function drawSubtitle(t) {
@@ -304,16 +733,14 @@
       let line = '';
       for (const w of words) {
         const test = line ? `${line} ${w}` : w;
-        if (ctx.measureText(test).width > maxW) {
-          lines.push(line);
-          line = w;
-        } else line = test;
+        if (ctx.measureText(test).width > maxW) { lines.push(line); line = w; }
+        else line = test;
       }
       if (line) lines.push(line);
 
       const boxH = lines.length * 30 + 20;
       const boxY = H - boxH - 22;
-      rr(80, boxY, W - 160, boxH, 12, 'rgba(6,9,18,0.82)', 'rgba(148,163,184,0.2)', 1);
+      rr(80, boxY, W - 160, boxH, 12, 'rgba(4,7,14,0.84)', 'rgba(255,255,255,0.18)', 1);
       ctx.fillStyle = '#f8fafc';
       ctx.textAlign = 'center';
       lines.forEach((l, i) => ctx.fillText(l, W / 2, boxY + 34 + i * 30));
@@ -322,300 +749,31 @@
 
     function drawProgress(t) {
       const pct = Math.min(1, t / DURATION);
-      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
       ctx.fillRect(0, H - 6, W, 6);
       const grad = ctx.createLinearGradient(0, 0, W, 0);
-      grad.addColorStop(0, '#6366f1');
+      grad.addColorStop(0, '#ec4899');
+      grad.addColorStop(0.5, '#6366f1');
       grad.addColorStop(1, '#10b981');
       ctx.fillStyle = grad;
       ctx.fillRect(0, H - 6, W * pct, 6);
     }
 
-    function ease(p) { return 1 - Math.pow(1 - Math.max(0, Math.min(1, p)), 3); }
-
-    function sceneHook(lt) {
-      const a = ease(lt / 0.8);
-      ctx.save();
-      ctx.globalAlpha = a;
-
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = '800 54px Inter, Segoe UI, sans-serif';
-      ctx.fillText('Onchain Privacy,', 72, 228);
-      ctx.fillStyle = '#6ee7b7';
-      ctx.fillText('Shared in One Link.', 72, 294);
-
-      ctx.fillStyle = '#cbd5e1';
-      ctx.font = '400 22px Inter, Segoe UI, sans-serif';
-      ctx.fillText('Zero database. Zero server logs. Real @anomaorg/anoma-app-sdk@2.0.1.', 72, 344);
-
-      const pills = ['135-byte PayAddress', 'Client-side AES-GCM', '4-Key X-Ray', 'Batch Payout Draft'];
-      pills.forEach((p, i) => {
-        const col = i % 2;
-        const row = Math.floor(i / 2);
-        const px = 72 + col * 316;
-        const py = 384 + row * 56;
-        rr(px, py, 300, 44, 10, 'rgba(18,24,40,0.9)', 'rgba(129,140,248,0.35)', 1);
-        ctx.fillStyle = '#e0e7ff';
-        ctx.font = '600 15px ui-monospace, Menlo, monospace';
-        ctx.fillText(p, px + 18, py + 28);
-      });
-
-      // Right mini preview card
-      rr(740, 150, 470, 340, 18, 'rgba(18,23,38,0.92)', 'rgba(16,185,129,0.4)', 1.5);
-      ctx.fillStyle = '#6ee7b7';
-      ctx.font = '700 13px ui-monospace, Menlo, monospace';
-      ctx.fillText('LIVE ON VERCEL · HTTP 200', 772, 192);
-      ctx.fillStyle = '#eef2ff';
-      ctx.font = '700 24px Inter, Segoe UI, sans-serif';
-      ctx.fillText('whisperpay-anoma.vercel.app', 772, 232);
-
-      const items = [
-        ['Rust→WASM ARM Bindings', '536 kB bundled'],
-        ['Server Invoice Visibility', '0 bytes stored'],
-        ['Console Errors', '0 errors'],
-      ];
-      items.forEach(([k, v], i) => {
-        const y = 276 + i * 62;
-        rr(770, y, 410, 48, 10, '#0c111d', 'rgba(148,163,184,0.16)', 1);
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '500 14px Inter, Segoe UI, sans-serif';
-        ctx.fillText(k, 788, y + 30);
-        ctx.fillStyle = '#6ee7b7';
-        ctx.font = '700 14px ui-monospace, Menlo, monospace';
-        ctx.textAlign = 'right';
-        ctx.fillText(v, 1162, y + 30);
-        ctx.textAlign = 'left';
-      });
-      ctx.restore();
-    }
-
-    function sceneKeyring(lt) {
-      const p = ease(lt / 0.7);
-      ctx.save(); ctx.globalAlpha = p;
-      ctx.fillStyle = '#eef2ff';
-      ctx.font = '700 34px Inter, Segoe UI, sans-serif';
-      ctx.fillText('1. Generate Real 4-Key AnomaPay Identity', 72, 166);
-
-      rr(72, 196, 1136, 360, 16, 'rgba(16,22,36,0.92)', 'rgba(148,163,184,0.2)', 1);
-
-      rr(102, 224, 1076, 72, 12, '#0a0f1a', 'rgba(16,185,129,0.45)', 1.2);
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '600 12px ui-monospace, Menlo, monospace';
-      ctx.fillText('ENCODED ANOMAPAY PAYADDRESS (135 BYTES · BASE58)', 122, 249);
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = '500 15.5px ui-monospace, Menlo, monospace';
-      ctx.fillText('4h2DH3hNJNmfy9NDFLETtqdprXbKqSxMowU6gANhXkCobemFKUqxPbuapewpfmsi...gG1BnNQkx', 122, 277);
-
-      const keys = [
-        ['AUTHORITY PUBLIC KEY (secp256k1)', '0x02a8f491e0b2…c9d173', 'Authorizes spending without exposing identity'],
-        ['NULLIFIER KEY COMMITMENT (CNK)', '0x94c10be731d4…88a0e2', 'Prevents double-spends with unlinked nullifiers'],
-        ['DISCOVERY PUBLIC KEY', '0x0366dc11b82f…1290ab', 'Detects incoming encrypted notes privately'],
-        ['ENCRYPTION PUBLIC KEY', '0x02f09a43c7e1…55b6d8', 'Encrypts resource notes for the receiver only'],
-      ];
-      keys.forEach(([label, val, desc], i) => {
-        const col = i % 2, row = Math.floor(i / 2);
-        const kx = 102 + col * 548, ky = 318 + row * 108;
-        const show = lt > 0.6 + i * 0.55;
-        rr(kx, ky, 528, 92, 12, '#0c111d', show ? 'rgba(129,140,248,0.45)' : 'rgba(148,163,184,0.14)', 1);
-        ctx.fillStyle = '#a5b4fc';
-        ctx.font = '700 11.5px ui-monospace, Menlo, monospace';
-        ctx.fillText(label, kx + 18, ky + 27);
-        ctx.fillStyle = '#f1f5f9';
-        ctx.font = '600 16px ui-monospace, Menlo, monospace';
-        ctx.fillText(val, kx + 18, ky + 53);
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '400 13px Inter, Segoe UI, sans-serif';
-        ctx.fillText(desc, kx + 18, ky + 76);
-      });
-      ctx.restore();
-    }
-
-    function sceneLink(lt) {
-      ctx.fillStyle = '#eef2ff';
-      ctx.font = '700 34px Inter, Segoe UI, sans-serif';
-      ctx.fillText('2. Zero-DB Shielded Payment Link & Local Checkout', 72, 166);
-
-      // Left encrypt card
-      rr(72, 198, 540, 356, 16, 'rgba(16,22,36,0.92)', 'rgba(148,163,184,0.2)', 1);
-      ctx.fillStyle = '#c7d2fe';
-      ctx.font = '700 14px ui-monospace, Menlo, monospace';
-      ctx.fillText('CLIENT-SIDE AES-GCM (aesEncrypt)', 100, 232);
-
-      const fields = [
-        ['Label', 'Freelance Design Milestone'],
-        ['Amount', '150 USDC'],
-        ['Private Memo', 'Invoice #204 — confidential payout'],
-        ['Ciphertext Preview', '0x116fd213aeff8956…9d10688f07a2'],
-      ];
-      fields.forEach(([k, v], i) => {
-        const fy = 252 + i * 68;
-        rr(100, fy, 484, 54, 10, '#0a0f1a', 'rgba(148,163,184,0.16)', 1);
-        ctx.fillStyle = '#94a3b8'; ctx.font = '600 11.5px Inter, Segoe UI, sans-serif';
-        ctx.fillText(k, 116, fy + 20);
-        ctx.fillStyle = i === 3 ? '#6ee7b7' : '#eef2ff';
-        ctx.font = i === 3 ? '600 14px ui-monospace, Menlo, monospace' : '600 15px Inter, Segoe UI, sans-serif';
-        ctx.fillText(v, 116, fy + 42);
-      });
-
-      // Arrow
-      ctx.fillStyle = '#6ee7b7';
-      ctx.font = '700 32px Inter, Segoe UI, sans-serif';
-      ctx.fillText('→', 626, 386);
-
-      // Right checkout card
-      const reveal = ease((lt - 1.2) / 0.8);
-      ctx.save(); ctx.globalAlpha = 0.25 + 0.75 * reveal;
-      rr(668, 198, 540, 356, 16, 'rgba(16,22,36,0.95)', 'rgba(16,185,129,0.55)', 1.5);
-      rr(698, 224, 286, 28, 999, 'rgba(16,185,129,0.16)', 'rgba(16,185,129,0.45)', 1);
-      ctx.fillStyle = '#6ee7b7';
-      ctx.font = '700 12px Inter, Segoe UI, sans-serif';
-      ctx.fillText('🔒 Verified AnomaPay Shielded Request', 712, 243);
-
-      ctx.fillStyle = '#f8fafc';
-      ctx.font = '800 50px Inter, Segoe UI, sans-serif';
-      ctx.fillText('150 USDC', 698, 314);
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '400 15px Inter, Segoe UI, sans-serif';
-      ctx.fillText('Decrypted locally from #pay=... URL fragment.', 698, 344);
-      ctx.fillStyle = '#6ee7b7';
-      ctx.font = '600 14px ui-monospace, Menlo, monospace';
-      ctx.fillText('Server sees: 0 bytes of amount, memo, or address', 698, 376);
-
-      rr(698, 408, 480, 62, 10, '#0a0f1a', 'rgba(148,163,184,0.18)', 1);
-      ctx.fillStyle = '#94a3b8'; ctx.font = '600 11px ui-monospace, Menlo, monospace';
-      ctx.fillText('RECIPIENT PAYADDRESS (135 BYTES)', 714, 430);
-      ctx.fillStyle = '#e2e8f0'; ctx.font = '500 13px ui-monospace, Menlo, monospace';
-      ctx.fillText('4h2DH3hNJNmfy9NDFLETtqdprXbKqSxMow...gG1BnNQkx', 714, 454);
-
-      rr(698, 486, 220, 42, 10, '#10b981', null);
-      ctx.fillStyle = '#052e16'; ctx.font = '700 14px Inter, Segoe UI, sans-serif';
-      ctx.fillText('Copy PayAddress', 748, 512);
-      ctx.restore();
-    }
-
-    function sceneXray(lt) {
-      ctx.fillStyle = '#eef2ff';
-      ctx.font = '700 34px Inter, Segoe UI, sans-serif';
-      ctx.fillText('3. Pay Address X-Ray — Privacy You Can Inspect', 72, 166);
-
-      rr(72, 198, 1136, 356, 16, 'rgba(16,22,36,0.92)', 'rgba(129,140,248,0.3)', 1);
-      ctx.fillStyle = '#6ee7b7';
-      ctx.font = '700 14px ui-monospace, Menlo, monospace';
-      ctx.fillText('✓ isValidPayAddress() === true  ·  decodePayAddress() → 135 bytes unpacked', 102, 238);
-
-      const rows = [
-        ['1', 'Authority PK', 'Spending permission without exposing account identity', '#818cf8'],
-        ['2', 'Nullifier CNK', 'Cryptographic double-spend guard with zero tx-graph link', '#34d399'],
-        ['3', 'Discovery PK', 'Private scanning of incoming shielded notes on indexer', '#38bdf8'],
-        ['4', 'Encryption PK', 'End-to-end encrypted asset, amount & memo delivery', '#fbbf24'],
-      ];
-      rows.forEach(([n, name, desc, color], i) => {
-        const y = 266 + i * 68;
-        const active = lt > i * 0.6;
-        rr(102, y, 1076, 54, 11, '#0b101d', active ? color : 'rgba(148,163,184,0.14)', 1.2);
-        rr(118, y + 12, 30, 30, 8, color, null);
-        ctx.fillStyle = '#090d16'; ctx.font = '800 15px Inter, Segoe UI, sans-serif';
-        ctx.fillText(n, 128, y + 32);
-        ctx.fillStyle = '#f8fafc'; ctx.font = '700 17px Inter, Segoe UI, sans-serif';
-        ctx.fillText(name, 166, y + 33);
-        ctx.fillStyle = '#cbd5e1'; ctx.font = '400 15.5px Inter, Segoe UI, sans-serif';
-        ctx.fillText(desc, 360, y + 33);
-      });
-    }
-
-    function sceneCompare() {
-      ctx.fillStyle = '#eef2ff';
-      ctx.font = '700 34px Inter, Segoe UI, sans-serif';
-      ctx.fillText("4. What's Hidden? — Public ERC-20 vs. AnomaPay", 72, 166);
-
-      rr(72, 198, 1136, 356, 16, 'rgba(16,22,36,0.92)', 'rgba(148,163,184,0.2)', 1);
-      const data = [
-        ['Sender Wallet & History', 'PUBLIC FOREVER', 'SHIELDED (Nullifiers)', true],
-        ['Recipient Wallet', 'PUBLIC FOREVER', 'SHIELDED (Encrypted Note)', true],
-        ['Transfer Amount', 'PUBLIC FOREVER', 'ENCRYPTED COMMITMENT', true],
-        ['Invoice Memo / Reason', 'LOGGED ON SERVERS', 'ZERO-DB #pay= AES-GCM', true],
-        ['Multi-Recipient Payroll', 'EXPOSES FULL TABLE', 'ATOMIC SHIELDED BATCH', true],
-        ['Timing Correlation Risk', 'HIGH', 'MITIGATE (Avoid exact wraps)', false],
-      ];
-      ctx.fillStyle = '#94a3b8'; ctx.font = '700 12.5px ui-monospace, Menlo, monospace';
-      ctx.fillText('DATA FIELD', 102, 232);
-      ctx.fillText('STANDARD PUBLIC ERC-20 / BEP-20', 430, 232);
-      ctx.fillText('ANOMAPAY + WHISPERPAY', 810, 232);
-
-      data.forEach(([field, pub, priv, good], i) => {
-        const y = 250 + i * 48;
-        ctx.fillStyle = 'rgba(148,163,184,0.12)'; ctx.fillRect(102, y, 1076, 1);
-        ctx.fillStyle = '#f1f5f9'; ctx.font = '600 15.5px Inter, Segoe UI, sans-serif';
-        ctx.fillText(field, 102, y + 31);
-
-        rr(430, y + 9, 240, 29, 999, 'rgba(244,63,94,0.14)', 'rgba(244,63,94,0.35)', 1);
-        ctx.fillStyle = '#fda4af'; ctx.font = '700 12px ui-monospace, Menlo, monospace';
-        ctx.fillText(pub, 446, y + 28);
-
-        rr(810, y + 9, 320, 29, 999, good ? 'rgba(16,185,129,0.14)' : 'rgba(245,158,11,0.14)', good ? 'rgba(16,185,129,0.4)' : 'rgba(245,158,11,0.4)', 1);
-        ctx.fillStyle = good ? '#6ee7b7' : '#fcd34d';
-        ctx.font = '700 12px ui-monospace, Menlo, monospace';
-        ctx.fillText(priv, 826, y + 28);
-      });
-    }
-
-    function sceneBatch() {
-      ctx.fillStyle = '#eef2ff';
-      ctx.font = '700 34px Inter, Segoe UI, sans-serif';
-      ctx.fillText('5. Batch Payout Composer & Live Hackathon Demo', 72, 166);
-
-      rr(72, 198, 610, 344, 16, 'rgba(16,22,36,0.92)', 'rgba(16,185,129,0.4)', 1);
-      ctx.fillStyle = '#6ee7b7'; ctx.font = '700 13px ui-monospace, Menlo, monospace';
-      ctx.fillText('✓ 3 VALID, 0 INVALID · TOTAL: 830 USDC', 100, 232);
-
-      const rows = [
-        ['Alice (Frontend Sprint)', '250 USDC', 'Valid ✓'],
-        ['Bob (UI Icons)', '180 USDC', 'Valid ✓'],
-        ['Carol (Contract Review)', '400 USDC', 'Valid ✓'],
-      ];
-      rows.forEach(([a, b, c], i) => {
-        const y = 256 + i * 58;
-        rr(100, y, 554, 46, 10, '#0a0f1a', 'rgba(148,163,184,0.16)', 1);
-        ctx.fillStyle = '#e2e8f0'; ctx.font = '600 14.5px Inter, Segoe UI, sans-serif';
-        ctx.fillText(a, 118, y + 29);
-        ctx.fillStyle = '#c7d2fe'; ctx.font = '700 14px ui-monospace, Menlo, monospace';
-        ctx.fillText(b, 430, y + 29);
-        ctx.fillStyle = '#6ee7b7';
-        ctx.fillText(c, 560, y + 29);
-      });
-      ctx.fillStyle = '#94a3b8'; ctx.font = '500 13px ui-monospace, Menlo, monospace';
-      ctx.fillText('Exports unsigned SDK draft JSON (receiverKeys included)', 100, 468);
-      ctx.fillText('Ready for ParametersDraftResolver + PayloadBuilder', 100, 494);
-
-      // CTA Card
-      const ctaGrad = ctx.createLinearGradient(712, 198, 1208, 542);
-      ctaGrad.addColorStop(0, '#171c36');
-      ctaGrad.addColorStop(1, '#10262a');
-      rr(712, 198, 496, 344, 16, ctaGrad, 'rgba(129,140,248,0.45)', 1.5);
-      ctx.fillStyle = '#eef2ff'; ctx.font = '800 32px Inter, Segoe UI, sans-serif';
-      ctx.fillText('Try WhisperPay Live', 748, 266);
-      ctx.fillStyle = '#6ee7b7'; ctx.font = '600 19px ui-monospace, Menlo, monospace';
-      ctx.fillText('whisperpay-anoma.vercel.app', 748, 316);
-      ctx.fillStyle = '#a5b4fc'; ctx.font = '600 16.5px ui-monospace, Menlo, monospace';
-      ctx.fillText('github.com/beyrami1998/', 748, 372);
-      ctx.fillText('whisperpay-anoma', 748, 398);
-
-      rr(748, 442, 420, 56, 12, 'rgba(16,185,129,0.16)', 'rgba(16,185,129,0.45)', 1);
-      ctx.fillStyle = '#d1fae5'; ctx.font = '700 15px Inter, Segoe UI, sans-serif';
-      ctx.fillText('AnomaPay Track · BNB Privacy Hackathon', 782, 476);
-    }
-
     function render(t) {
       const s = SCENES.find((x) => t >= x.start && t < x.end) || SCENES[SCENES.length - 1];
       const lt = Math.max(0, t - s.start);
-      drawBg(t);
-      drawTopChrome(s.label);
-      if (s.id === 0) sceneHook(lt);
-      else if (s.id === 1) sceneKeyring(lt);
-      else if (s.id === 2) sceneLink(lt);
-      else if (s.id === 3) sceneXray(lt);
-      else if (s.id === 4) sceneCompare();
-      else sceneBatch();
+      if (s.id === 0) sceneHook(t, lt);
+      else if (s.id === 1) sceneKeyTree(t, lt);
+      else if (s.id === 2) sceneCheckout(t, lt);
+      else if (s.id === 3) sceneXray(t, lt);
+      else if (s.id === 4) sceneArena(t, lt);
+      else sceneFinale(t, lt);
+
+      // Subtle fade-in transition at start of each scene
+      if (lt < 0.35) {
+        ctx.fillStyle = `rgba(0,0,0,${(1 - lt / 0.35) * 0.45})`;
+        ctx.fillRect(0, 0, W, H);
+      }
       drawSubtitle(t);
       drawProgress(t);
     }
@@ -632,7 +790,7 @@
       [...pillsEl.children].forEach((el, i) => el.classList.toggle('active', i === (active === -1 ? 5 : active)));
     }
 
-    let currentTime = 0, isPlaying = false, isRecording = false, raf = null, lastTs = 0;
+    let currentTime = 0, isPlaying = false, isRecording = false, lastTs = 0;
 
     let customAudioFile = null;
     document.getElementById('mp3Input').addEventListener('change', (e) => {
@@ -651,15 +809,10 @@
       master.gain.setValueAtTime(0.32, ac.currentTime + DURATION - 3.5);
       master.gain.linearRampToValueAtTime(0.001, ac.currentTime + DURATION);
 
-      // Master compressor for warm, cohesive punch
       const comp = ac.createDynamicsCompressor();
-      comp.threshold.value = -16;
-      comp.ratio.value = 4;
-      master.connect(comp);
-      comp.connect(dest);
-      comp.connect(ac.destination);
+      comp.threshold.value = -16; comp.ratio.value = 4;
+      master.connect(comp); comp.connect(dest); comp.connect(ac.destination);
 
-      // Option A: If user selected a custom MP3 (e.g., "The Complex" from incompetech.com)
       if (customAudioFile) {
         const audioEl = new Audio();
         audioEl.src = URL.createObjectURL(customAudioFile);
@@ -667,29 +820,18 @@
         const src = ac.createMediaElementSource(audioEl);
         src.connect(master);
         audioEl.play().catch(() => {});
-        return {
-          ac,
-          dest,
-          stop: () => {
-            audioEl.pause();
-            URL.revokeObjectURL(audioEl.src);
-            ac.close();
-          },
-        };
+        return { ac, dest, stop: () => { audioEl.pause(); URL.revokeObjectURL(audioEl.src); ac.close(); } };
       }
 
-      // Option B: Built-in driving 112 BPM cinematic tech-electronic score
       const bpm = 112;
-      const stepDur = 60 / bpm / 4; // 16th note
-      const bassProgression = [73.42, 73.42, 58.27, 65.41]; // Dm -> Dm -> Bb -> C
+      const stepDur = 60 / bpm / 4;
+      const bassProgression = [73.42, 73.42, 58.27, 65.41];
       const arpChords = [
-        [293.66, 349.23, 440.0, 523.25], // Dm7
-        [293.66, 349.23, 440.0, 587.33], // Dm
-        [233.08, 293.66, 349.23, 440.0], // BbMaj7
-        [261.63, 329.63, 392.0, 523.25], // C
+        [293.66, 349.23, 440.0, 523.25],
+        [293.66, 349.23, 440.0, 587.33],
+        [233.08, 293.66, 349.23, 440.0],
+        [261.63, 329.63, 392.0, 523.25],
       ];
-
-      // Subtle noise buffer for crisp hi-hats
       const noiseBuf = ac.createBuffer(1, ac.sampleRate * 0.08, ac.sampleRate);
       const nd = noiseBuf.getChannelData(0);
       for (let i = 0; i < nd.length; i++) nd[i] = (Math.random() * 2 - 1) * (1 - i / nd.length);
@@ -700,42 +842,28 @@
         const now = ac.currentTime;
         const elapsed = now - startAt;
         if (elapsed >= DURATION + 0.5) { clearInterval(timer); return; }
-
         const bar = Math.floor(step / 16) % 4;
         const beatStep = step % 16;
 
-        // 1. Soft punchy kick on beats 0, 4, 8, 12 (stronger after 8s)
         if (beatStep % 4 === 0 && elapsed > 4) {
-          const osc = ac.createOscillator();
-          const g = ac.createGain();
+          const osc = ac.createOscillator(), g = ac.createGain();
           osc.type = 'sine';
           osc.frequency.setValueAtTime(118, now);
           osc.frequency.exponentialRampToValueAtTime(38, now + 0.14);
           g.gain.setValueAtTime(elapsed > 14 ? 0.42 : 0.24, now);
           g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-          osc.connect(g); g.connect(master);
-          osc.start(now); osc.stop(now + 0.23);
+          osc.connect(g); g.connect(master); osc.start(now); osc.stop(now + 0.23);
         }
-
-        // 2. Crisp off-beat hi-hat pulse
         if (beatStep % 2 === 1 && elapsed > 6) {
-          const h = ac.createBufferSource();
-          h.buffer = noiseBuf;
-          const hp = ac.createBiquadFilter();
-          hp.type = 'highpass';
-          hp.frequency.value = 6500;
+          const h = ac.createBufferSource(); h.buffer = noiseBuf;
+          const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 6500;
           const hg = ac.createGain();
           hg.gain.setValueAtTime(beatStep % 4 === 2 ? 0.09 : 0.045, now);
           hg.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
-          h.connect(hp); hp.connect(hg); hg.connect(master);
-          h.start(now);
+          h.connect(hp); hp.connect(hg); hg.connect(master); h.start(now);
         }
-
-        // 3. Driving 8th-note pulsing bass
         if (beatStep % 2 === 0) {
-          const bOsc = ac.createOscillator();
-          const bFilt = ac.createBiquadFilter();
-          const bGain = ac.createGain();
+          const bOsc = ac.createOscillator(), bFilt = ac.createBiquadFilter(), bGain = ac.createGain();
           bOsc.type = 'sawtooth';
           const root = bassProgression[bar];
           bOsc.frequency.value = beatStep === 14 ? root * 1.122 : root;
@@ -747,13 +875,9 @@
           bOsc.connect(bFilt); bFilt.connect(bGain); bGain.connect(master);
           bOsc.start(now); bOsc.stop(now + stepDur * 2);
         }
-
-        // 4. Shimmering 16th-note arpeggio (builds cinematic tech tension)
         const chord = arpChords[bar];
         const noteIdx = [0, 1, 2, 3, 2, 1, 3, 2][step % 8];
-        const aOsc = ac.createOscillator();
-        const aFilt = ac.createBiquadFilter();
-        const aGain = ac.createGain();
+        const aOsc = ac.createOscillator(), aFilt = ac.createBiquadFilter(), aGain = ac.createGain();
         aOsc.type = 'triangle';
         aOsc.frequency.value = chord[noteIdx] * (step % 32 >= 16 ? 2 : 1);
         aFilt.type = 'lowpass';
@@ -763,16 +887,11 @@
         aOsc.connect(aFilt); aFilt.connect(aGain); aGain.connect(master);
         aOsc.start(now); aOsc.stop(now + stepDur * 1.8);
 
-        // 5. Warm pad chord hit every bar
         if (beatStep === 0) {
           chord.slice(0, 3).forEach((f) => {
-            const p = ac.createOscillator();
-            const pg = ac.createGain();
-            const pf = ac.createBiquadFilter();
-            p.type = 'sine';
-            p.frequency.value = f / 2;
-            pf.type = 'lowpass';
-            pf.frequency.value = 600;
+            const p = ac.createOscillator(), pg = ac.createGain(), pf = ac.createBiquadFilter();
+            p.type = 'sine'; p.frequency.value = f / 2;
+            pf.type = 'lowpass'; pf.frequency.value = 600;
             pg.gain.setValueAtTime(0.001, now);
             pg.gain.linearRampToValueAtTime(0.055, now + 0.35);
             pg.gain.exponentialRampToValueAtTime(0.001, now + stepDur * 15.5);
@@ -780,33 +899,27 @@
             p.start(now); p.stop(now + stepDur * 16);
           });
         }
-
         step++;
       }, stepDur * 1000);
-
       return { ac, dest, stop: () => { clearInterval(timer); ac.close(); } };
     }
 
     function tick(ts) {
       if (!isPlaying && !isRecording) return;
       if (!lastTs) lastTs = ts;
-      const dt = (ts - lastTs) / 1000;
+      currentTime += (ts - lastTs) / 1000;
       lastTs = ts;
-      currentTime += dt;
       if (currentTime >= DURATION) {
         currentTime = DURATION;
-        render(currentTime);
-        updateUI(currentTime);
+        render(currentTime); updateUI(currentTime);
         if (isRecording && recorder && recorder.state !== 'inactive') recorder.stop();
-        isPlaying = false;
-        isRecording = false;
+        isPlaying = false; isRecording = false;
         document.getElementById('startBtn').disabled = false;
         document.getElementById('previewBtn').disabled = false;
         return;
       }
-      render(currentTime);
-      updateUI(currentTime);
-      raf = requestAnimationFrame(tick);
+      render(currentTime); updateUI(currentTime);
+      requestAnimationFrame(tick);
     }
 
     let recorder = null, audioCtxHandle = null;
@@ -854,7 +967,7 @@
       requestAnimationFrame(tick);
     };
 
-    render(0);
+    render(2.0);
     updateUI(0);
   </script>
 </body>
