@@ -1,0 +1,23 @@
+{
+  "name": "whisperpay-anoma",
+  "version": "1.0.0",
+  "description": "Zero-DB shielded payment links, PayAddress X-Ray, and multi-receiver payout composer built on @anomaorg/anoma-app-sdk.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": ["anomapay", "anoma", "privacy", "bnb-privacy-hackathon"],
+  "author": "Mina Beyrami",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@anomaorg/anoma-app-sdk": "^2.0.1"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
